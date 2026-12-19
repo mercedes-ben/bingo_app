@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>{{ grid }}</title>
+  </head>
+
+  <body>
+    <h1>{{ grid.code }} - {{ grid }}</h1>
+    {# see comment in grids_list.html #}
+    <table style="background-color: {{ grid.colour }};">
+      <tbody>
+        {% for row in challenge_matrix %}
+          <tr>
+            {% for challenge in row %}
+              <td>
+                {% if challenge %}
+                  <a href="{% url 'challenges:challenge' challenge.code %}">
+                    {{ challenge.code }}<br>
+                    {{ challenge.name }}
+                  </a>
+                {% else %}
+                  -
+                {% endif %}
+              </td>
+            {% endfor %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </body>
+</html>

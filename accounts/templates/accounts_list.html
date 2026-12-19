@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+{% load static %}
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Profiles List</title>
+    </head>
+
+    <body>
+        <table>
+            <tbody>
+                {% for account in accounts_list %}
+                    <tr>
+                        <td>
+                            <a href="{% url 'accounts:profile' account.pk %}"></a>
+                                {% if account.profile_picture %}
+                                    <img src="{{ account.profile_picture.url}}" alt="" width="50" height="50">
+                                {% else %}
+                                    <img src="{% static 'default_pfp.jpg' %}" alt="" width="50" height="50">
+                                {% endif %}
+                            </a>
+                        </td>
+
+                        <td>
+                            <a href="{% url 'accounts:profile' account.pk %}">{{ account.name }}</a>
+                        </td>
+
+                        <td>
+                            {% if account.membership %}
+                                <a href="{% url 'accounts:team' account.membership.team.pk %}">{{ account.membership.team.team_name }}</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </body>
+</html>

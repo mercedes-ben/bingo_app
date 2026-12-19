@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Grids list</title>
+    </head>
+
+    <body>
+        <table>
+            {% for grid in grids_list %}
+            {# seems to run correctly, but should be changed when proper css is implemented #}
+            <tr style="background-color: {{ grid.colour }};">
+                <td>
+                    <a href="{% url 'challenges:grid' grid.code %}">{{ grid }}</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </body>
+</html>

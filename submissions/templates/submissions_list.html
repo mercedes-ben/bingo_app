@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Challenge submissions</title>
+    </head>
+
+    <body>
+        <table>
+            {% for submission in submissions_list %}
+            <tr>
+                <td>
+                    <a href="{{ submission.file.url }}">{{ submission.name }}</a>
+                </td>
+                <td>
+                    <a href="{% url 'accounts:profile' submission.uploaded_by.pk %}">{{ submission.uploaded_by }}</a>
+                </td>
+                <td>
+                    {{ submission.uploaded_at }}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </body>
+</html>
