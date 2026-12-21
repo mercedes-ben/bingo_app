@@ -1,24 +1,29 @@
 ## Currently working urls:
 ```
 admin/
-list/                               accounts list. Excludes staff accounts
-profile/<pk>/                       profile page. 404 for staff accounts
-profile/me/                         logged in account
-login/                              log in for non-staff accounts. uses phone number as username
-password-setup/<uidb64>/<token>/    password setup link. to be distributed to attendees before game starts.
-team/<pk>/                          team page. lists all members.
-grids/                              list of grids. excludes unavailable grids
-grid/<code>/                        grid view, lists challenges. i.e. grid/LEG-1/
-challenge/<code>/                   challenge view. currently just embeds the relevant page of the pdf booklet. i.e. challenge/ANY-A1/
-challenge/<code>/submissions/       lists all uploaded evidence for a challenge. shows only your team's evidence
-submissions/                        list of all uploaded submissions. meant to be used for generic submissions, i.e. b-roll
+profiles/                               accounts list. Excludes staff accounts
+profiles/<pk>/                          profile page. 404 for staff accounts
+profiles/<pk>/submissions/              list of all an account's submissions
+profiles/me/                            logged in account
+login/                                  log in for non-staff accounts. uses phone number as username
+password-setup/<uidb64>/<token>/        password setup link. to be distributed to attendees before game starts.
+teams/<pk>/                             team page. lists all members.
+teams/<pk>/submissions/                 list of all a team's submissions
+grids/                                  list of grids. excludes unavailable grids
+grids/<code>/                           grid view, lists challenges. i.e. grid/LEG-1/
+challenges/<code>/                      challenge view. currently just embeds the relevant page of the pdf i.e. challenge/ANY-A1/
+challenges/<code>/submissions/          lists all uploaded evidence for a challenge. shows only your team's evidence
+challenges/<code>/submissions/upload    lists all uploaded evidence for a challenge. shows only your team's evidence
+submissions/                            list of all uploaded submissions. meant to be used for generic submissions, i.e. b-roll
 ```
+
 
 ## Future urls:
 ```
-profile/<pk>/submissions            list of all an account's uploads.
-profile/me/submissions              as above
-team/<pk>/submissions               as above, for a team
+teams/                              list of teams
+profiles/me/submissions/            list of all the logged in user's submissions. should link to upload
+submissions/upload/                 upload a generic submission
+profiles/me/submissions/upload/     redirects to above?             
 judging/<code>/                     judge a challenge, where code is challenge code, i.e. judging/ANY-A1/
 stats/                              some kinda stats. talk to cavan to design
 ```
@@ -48,7 +53,11 @@ figure out where to serve images from. if using ionos then in the ionos server
 
 how to encode the description into files for when they're downloaded? do i just save the files as the name?
 
+generalise upload for both types of submissions
 
+update admin so that it works with general submissions
+
+add links everywhere - from challenge views to submissions, from submissions to upload, between teams on challenge submissions view
 
 
 

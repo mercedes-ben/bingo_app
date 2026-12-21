@@ -8,16 +8,16 @@ from .forms import ChallengeSubmissionAdminForm
 
 @admin.register(models.ChallengeSubmission)
 class ChallengeSubmissionAdmin(admin.ModelAdmin):
-    list_display = ['name', 'team', 'challenge', 'uploader', 'uploaded_at']
+    list_display = ['name', 'team_link', 'challenge', 'uploader', 'uploaded_at']
     list_display_links = ['name']
     list_filter = ['team_challenge__team', 'team_challenge__challenge', 'uploaded_by']
     form = ChallengeSubmissionAdminForm
     readonly_fields = ['uploaded_at']
 
     @admin.display(description='Team')
-    def team(self, obj):
-        team = getattr(obj, 'uploaded_by__team', None)
-        if not team:
+    def team_link(self, obj):
+        team = obj.team
+        if team is None:
             return None
 
         url = reverse('admin:accounts_team_change', args=[team.pk])
@@ -25,7 +25,7 @@ class ChallengeSubmissionAdmin(admin.ModelAdmin):
 
     @admin.display(description='Challenge')
     def challenge(self, obj):
-        challenge = getattr(obj, 'challenge', None)
+        challenge = obj.team_challenge.challenge
         if not challenge:
             return None
 
@@ -34,7 +34,7 @@ class ChallengeSubmissionAdmin(admin.ModelAdmin):
 
     @admin.display(description='Uploaded by')
     def uploader(self, obj):
-        account = getattr(obj, 'uploaded_by', None)
+        account = obj.uploaded_by
         if not account:
             return None
 
