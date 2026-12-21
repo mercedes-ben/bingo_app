@@ -23,9 +23,6 @@ class Challenge(models.Model):
     name = models.CharField(max_length = 100, null=True, blank=True)
     authors = models.ManyToManyField(Account, related_name='challenges_authored', blank=True)
     judges = models.ManyToManyField(Account, related_name='challenges_judged', blank=True)
-    description = models.TextField(max_length = 5000, null=True, blank=True)
-    image = models.ImageField(upload_to='challenge_images/', null=True, blank=True)
-    image_description = models.CharField(max_length=100, null=True, blank=True)
     booklet_page = models.PositiveIntegerField(null=True, blank=True)
 
     # need to add scoring criteria somehow
