@@ -36,6 +36,9 @@ class SubmissionBase(models.Model):
     team = models.ForeignKey(Team, on_delete=models.PROTECT, related_name='submissions')
     uploaded_at = models.DateTimeField(auto_now_add=True)
 
+    def get_absolute_url(self):
+        return self.file.url
+
     class Meta:
         verbose_name = 'General submission'
 

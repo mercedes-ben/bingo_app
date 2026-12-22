@@ -1,10 +1,11 @@
 from django.db import models
 from django.core.validators import MinValueValidator
 from django.core.exceptions import ValidationError
+from django.urls import reverse_lazy
 
 from accounts.models import Account
-
 from colorfield.fields import ColorField
+
 
 class Grid(models.Model):
     code = models.CharField(max_length=5, unique=True)
@@ -14,6 +15,9 @@ class Grid(models.Model):
     rows = models.PositiveSmallIntegerField(validators=[MinValueValidator(1)])
     available = models.BooleanField(default=False)
     booklet_static_path = models.CharField(max_length=200, null=True, blank=True, default=None)
+
+    def get_absolute_url(self):
+        return reverse_lazy('challenges:grid', kwargs={'code': self.code})
 
     def __str__(self):
         return self.name
@@ -70,6 +74,9 @@ class Challenge(models.Model):
         if self.row is None or self.column is None:
             self.code = None
         super().save(*args, **kwargs)
+
+    def get_absolute_url(self):
+        return reverse_lazy('challenges:challenge', kwargs={'code': self.code})
 
     def __str__(self):
         return f'{self.code} {self.name}'

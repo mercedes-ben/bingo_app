@@ -2,12 +2,14 @@ from django.contrib import admin
 from django.utils.html import format_html
 from django.urls import reverse
 
+from bingo_app.utils import SiteLinkMixin
+
 from . import models
 from .forms import ChallengeSubmissionAdminForm
 
 @admin.register(models.SubmissionBase)
-class SubmissionAdminBase(admin.ModelAdmin):
-    list_display = ['name', 'team_link', 'uploader', 'uploaded_at']
+class SubmissionAdminBase(SiteLinkMixin, admin.ModelAdmin):
+    list_display = ['name', 'team_link', 'uploader', 'uploaded_at', 'site_link']
     list_display_links = ['name']
     list_filter = ['uploaded_by']
     readonly_fields = ['uploaded_at']

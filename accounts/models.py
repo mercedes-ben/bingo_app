@@ -12,7 +12,7 @@ from django.contrib.auth.tokens import default_token_generator
 from django.utils.encoding import force_bytes
 from django.utils.http import urlsafe_base64_encode
 from django.conf import settings
-from django.urls import reverse
+from django.urls import reverse, reverse_lazy
 
 
 class AccountManager(BaseUserManager):
@@ -88,6 +88,9 @@ class Account(AbstractUser):
 
         return path
 
+    def get_absolute_url(self):
+        return reverse_lazy('accounts:profile', kwargs={'pk': self.pk})
+
     class Meta:
         verbose_name = 'Account'
  
@@ -97,6 +100,9 @@ class Account(AbstractUser):
 class Team(models.Model):
     team_name = models.CharField(max_length=50, unique=True)
     colour = ColorField(default=None, null=True, format='rgb')
+
+    def get_absolute_url(self):
+        return reverse_lazy('accounts:team', kwargs={'pk': self.pk})
 
     def __str__(self):
         return self.team_name

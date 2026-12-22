@@ -57,6 +57,10 @@ add links everywhere - from challenge views to submissions, from submissions to 
 
 add scoring criterion to admin
 
+find a way to incorporate a create staff account form into admin
+
+find a way to show challenges in a grid layout in GridAdmin form
+
 
 
 # To Figure out:
