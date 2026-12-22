@@ -90,11 +90,9 @@ class Account(AbstractUser):
 
     class Meta:
         verbose_name = 'Account'
-        verbose_name_plural = 'Accounts'
  
     def __str__(self):
         return self.name or self.username
-
 
 class Team(models.Model):
     team_name = models.CharField(max_length=50, unique=True)
@@ -103,9 +101,15 @@ class Team(models.Model):
     def __str__(self):
         return self.team_name
 
+    class Meta:
+        verbose_name = 'Team'
+
 class TeamMembership(models.Model):
     account = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name='membership')
     team = models.ForeignKey(Team, on_delete=models.PROTECT, related_name='membership')
 
     def __str__(self):
         return f'{self.team} - {self.account}'
+
+    class Meta:
+        verbose_name = 'Team membership'

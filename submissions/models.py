@@ -36,8 +36,14 @@ class SubmissionBase(models.Model):
     team = models.ForeignKey(Team, on_delete=models.PROTECT, related_name='submissions')
     uploaded_at = models.DateTimeField(auto_now_add=True)
 
+    class Meta:
+        verbose_name = 'General submission'
+
 class ChallengeSubmission(SubmissionBase):
     team_challenge = models.ForeignKey(TeamChallenge, on_delete=models.PROTECT, related_name='submission')
 
     def set_team_challenge(self, team, challenge):
         self.team_challenge, _ = TeamChallenge.objects.get_or_create(team=team, challenge=challenge)
+
+    class Meta:
+        verbose_name = 'Challenge submission'

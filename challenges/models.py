@@ -18,6 +18,9 @@ class Grid(models.Model):
     def __str__(self):
         return self.name
 
+    class Meta:
+        verbose_name = 'Grid'
+
 class Challenge(models.Model):
     code = models.CharField(max_length = 10, unique=True, null=True, blank=True)
     name = models.CharField(max_length = 100, null=True, blank=True)
@@ -68,15 +71,20 @@ class Challenge(models.Model):
             self.code = None
         super().save(*args, **kwargs)
 
-    class Meta:
-        ordering = ("code",)
-        constraints = [models.UniqueConstraint(fields=('grid', 'row', 'column'), name='unique_bingo_grid_placement')]
-
     def __str__(self):
         return f'{self.code} {self.name}'
+
+    class Meta:
+        verbose_name = 'Challenge'
+        ordering = ("code",)
+        constraints = [models.UniqueConstraint(fields=('grid', 'row', 'column'), name='unique_bingo_grid_placement')]
 
 class ScoringCriterion(models.Model):
     challenge = models.ForeignKey(Challenge, on_delete=models.PROTECT, related_name='criteria')
     description = models.TextField(max_length=1000, null=True, blank=True)
     max_points = models.FloatField(default=0, validators=[MinValueValidator(0)])
     is_bonus = models.BooleanField(default=False)
+
+    class Meta:
+        verbose_name = 'Scoring Criterion'
+        verbose_name_plural = 'Scoring Criteria'
