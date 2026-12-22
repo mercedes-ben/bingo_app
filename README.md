@@ -17,13 +17,13 @@ challenges/<code>/submissions/upload/   lists all uploaded evidence for a challe
 submissions/                            list of all uploaded submissions. meant to be used for generic submissions, i.e. b-roll
 submissions/upload/                     upload a generic submission
 profiles/me/submissions/upload/         redirects to above
+profiles/me/submissions/                list of all the logged in user's submissions. NEED TO LINK TO UPLOAD
 ```
 
 
 ## Future urls:
 ```
 teams/                              list of teams
-profiles/me/submissions/            list of all the logged in user's submissions. should link to upload
 judging/<code>/                     judge a challenge, where code is challenge code, i.e. judging/ANY-A1/
 stats/                              some kinda stats. talk to cavan to design
 ```

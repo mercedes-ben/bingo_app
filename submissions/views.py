@@ -22,6 +22,8 @@ class SubmissionsListView(LoginRequiredMixin, generic.ListView):
         match self.scope:
             case 'account':
                 filters['uploaded_by'] = get_object_or_404(Account.objects.filter(is_staff=False), pk=self.kwargs['pk'])
+            case 'me':
+                filters['uploaded_by'] = get_object_or_404(Account.objects.filter(is_staff=False), pk=self.request.user.pk)
             case 'team':
                 filters['team'] = get_object_or_404(Team.objects.all(), pk=self.kwargs['pk'])
             case 'challenge':
