@@ -53,9 +53,9 @@ figure out where to serve images from. if using ionos then in the ionos server
 
 how to encode the description into files for when they're downloaded? do i just save the files as the name?
 
-update admin so that it works with general submissions
-
 add links everywhere - from challenge views to submissions, from submissions to upload, between teams on challenge submissions view
+
+add scoring criterion to admin
 
 
 

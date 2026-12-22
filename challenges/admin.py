@@ -18,7 +18,6 @@ class ChallengeAdmin(admin.ModelAdmin):
     list_display_links = ['code', 'name']
     list_filter =  ['grid', 'authors']
     search_fields = ['code', 'name']
-    sortable_by = ['grid', 'code', 'name', 'authors_list']
 
     readonly_fields = ['code']
 
@@ -26,6 +25,6 @@ class ChallengeAdmin(admin.ModelAdmin):
     # can this be done with letter and number? or even selecting a position graphically?
     # probably not worth graphically, committee usually plans grids in other places
 
-    @admin.display(description='Authors')
+    @admin.display(description='Authors', ordering='name')
     def authors_list(self, obj):
         return ', '.join(str(author) for author in obj.authors.all())
