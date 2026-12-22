@@ -55,11 +55,15 @@ how to encode the description into files for when they're downloaded? do i just 
 
 add links everywhere - from challenge views to submissions, from submissions to upload, between teams on challenge submissions view
 
-add scoring criterion to admin
-
 find a way to incorporate a create staff account form into admin
 
 find a way to show challenges in a grid layout in GridAdmin form
+
+saving in ChallengeModel, ScoringCriterion is spaghetti
+
+so is clean() in ChallengeModel. Can this be refactored into a custom Constraint
+
+refactor the save() and delete() of ScoringCriterion to be listeners instead? that way would handle queryset deletion, not that I expect anyone to do that. oh no they will definitely do that
 
 
 

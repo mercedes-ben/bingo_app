@@ -35,7 +35,7 @@ class AccountManager(BaseUserManager):
         user = self.model(name=name, **extra_fields)
         self.format_user(user, phone_number)
         user.set_password(password)
-        user.save(using=self._db)
+        user.save()
 
         return user
 
@@ -47,7 +47,7 @@ class AccountManager(BaseUserManager):
 
         user = self.model(username=username, name=username, **extra_fields)
         user.set_password(password)
-        user.save(using=self._db)
+        user.save()
 
         return user
 

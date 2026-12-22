@@ -1,4 +1,4 @@
-from django.contrib import admin
+from django.contrib import admin, messages
 from django.utils.html import format_html
 
 from bingo_app.utils import SiteLinkMixin
@@ -23,11 +23,13 @@ class GridAdmin(SiteLinkMixin, admin.ModelAdmin):
 
 @admin.register(models.Challenge)
 class ChallengeAdmin(SiteLinkMixin, admin.ModelAdmin):
-    list_display = ['grid', 'code', 'name', 'authors_list', 'site_link']
+    list_display = ['grid', 'code', 'name', 'points', 'bonus_points', 'total_points', 'authors_list', 'site_link']
     list_display_links = ['code', 'name']
     list_filter =  ['grid', 'authors']
     search_fields = ['code', 'name']
     readonly_fields = ['code']
+
+    actions = ['recalculate_points']
 
     inlines = [ScoringCriterionInline]
 
@@ -35,6 +37,17 @@ class ChallengeAdmin(SiteLinkMixin, admin.ModelAdmin):
     # can this be done with letter and number? or even selecting a position graphically?
     # probably not worth graphically, committee usually plans grids in other places
 
+    @admin.display(description='Total points')
+    def total_points(self, obj):
+        return (obj.points or 0) + (obj.bonus_points or 0)
+
     @admin.display(description='Authors', ordering='name')
     def authors_list(self, obj):
         return ', '.join(str(author) for author in obj.authors.all())
+
+    @admin.action(description='Recalculate points')
+    def recalculate_points(self, request, queryset):
+        for challenge in queryset.all():
+            challenge.update_points()
+
+        self.message_user(request, 'Recalculated points', messages.SUCCESS)

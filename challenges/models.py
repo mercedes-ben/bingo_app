@@ -1,7 +1,9 @@
 from django.db import models
 from django.core.validators import MinValueValidator
 from django.core.exceptions import ValidationError
+from django.db.models import Sum, Q
 from django.urls import reverse_lazy
+from django.shortcuts import get_object_or_404
 
 from accounts.models import Account
 from colorfield.fields import ColorField
@@ -31,10 +33,12 @@ class Challenge(models.Model):
     authors = models.ManyToManyField(Account, related_name='challenges_authored', blank=True)
     judges = models.ManyToManyField(Account, related_name='challenges_judged', blank=True)
     booklet_page = models.PositiveIntegerField(null=True, blank=True)
+    points = models.FloatField(null=True, blank=True, validators=[MinValueValidator(0)])
+    bonus_points = models.FloatField(null=True, blank=True, validators=[MinValueValidator(0)])
 
     # need to add scoring criteria somehow
 
-    grid = models.ForeignKey(Grid, on_delete=models.SET_NULL, related_name='challenges', null=True, blank=True)
+    grid = models.ForeignKey(Grid, on_delete=models.PROTECT, related_name='challenges', null=True, blank=True)
     row = models.PositiveSmallIntegerField(validators=[MinValueValidator(1)], null=True, blank=True)
     column = models.PositiveSmallIntegerField(validators=[MinValueValidator(1)], null=True, blank=True)
 
@@ -43,6 +47,14 @@ class Challenge(models.Model):
 
         return f'{self.grid.code}-{column_letter}{self.row}'
 
+    def update_points(self):
+        totals = self.criteria.aggregate(
+            points=Sum('max_points', filter=Q(is_bonus=False)),
+            bonus_points=Sum('max_points', filter=Q(is_bonus=True)))
+        
+        self.points, self.bonus_points = (totals['points'], totals['bonus_points'])
+        super().save(update_fields=['points', 'bonus_points'])
+    
     def clean(self):
         super().clean()
 
@@ -92,6 +104,23 @@ class ScoringCriterion(models.Model):
     max_points = models.FloatField(default=0, validators=[MinValueValidator(0)])
     is_bonus = models.BooleanField(default=False)
 
+    def save(self, *args, **kwargs):
+        old_challenge = None
+        if self.pk: # checks if exists already. otherwise new criterion saving will throw exception
+            old_challenge = ScoringCriterion.objects.get(pk=self.pk).challenge  # Get explicitly from db to avoid race confusion
+        super().save(*args, **kwargs)
+
+        if old_challenge is not None and old_challenge != self.challenge: # to avoid doing it twice to the same challenge
+            old_challenge.update_points()
+        self.challenge.update_points()
+
+    def delete(self, using=None, keep_parents=False):
+        old_challenge = ScoringCriterion.objects.get(pk=self.pk).challenge  # Get explicitly from db to avoid race confusion
+        result = super().delete(using, keep_parents)
+        if old_challenge:
+            old_challenge.update_points()
+        return result
+        
     class Meta:
         verbose_name = 'Scoring Criterion'
         verbose_name_plural = 'Scoring Criteria'
