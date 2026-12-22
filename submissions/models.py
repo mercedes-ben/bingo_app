@@ -12,7 +12,7 @@ def upload_to(instance, filename):
 
     path = f'submissions/{instance.team.team_name}/'
     
-    if instance.team_challenge:
+    if isinstance(instance, ChallengeSubmission):
         path += f'challenges/{instance.team_challenge.challenge.code}/'
 
     path += f'{filename}'

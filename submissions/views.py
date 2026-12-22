@@ -9,6 +9,7 @@ from accounts.models import Account, Team
 from challenges.models import Challenge
 from django.core.exceptions import ImproperlyConfigured
 
+
 class SubmissionsListView(LoginRequiredMixin, generic.ListView):
     scope = None
     template_name = 'submissions_list.html'
@@ -39,48 +40,33 @@ class SubmissionsListView(LoginRequiredMixin, generic.ListView):
         context = super().get_context_data(**kwargs)
         context['scope'] = self.scope
         return context
-            
 
 
-""" class SubmissionsListViewBase(LoginRequiredMixin, generic.ListView):
-    model = SubmissionBase
-    template_name = 'submissions_list.html'
-    context_object_name = 'submissions_list'
-
-class ChallengeSubmissionsListView(LoginRequiredMixin, generic.ListView):
-    model = ChallengeSubmission
-    template_name = 'submissions_list.html'
-    context_object_name = 'submissions_list'
-
-    def get_queryset(self):
-        challenge = get_object_or_404(Challenge.objects.filter(grid__available=True), code=self.kwargs['code'])
-        team = self.request.user.membership.team
-
-        return super().get_queryset().filter(team_challenge__challenge=challenge, team_challenge__team=team) """
-
-
-class UploadViewBase(LoginRequiredMixin, generic.CreateView):
-    model = SubmissionBase
+class UploadView(LoginRequiredMixin, generic.CreateView):
+    scope = None
     template_name = 'upload.html'
     context_object_name = 'submission'
     fields = ['file', 'name']
-    
+
+    def get_form_class(self, **kwargs):
+        match self.scope:
+            case 'general': self.model = SubmissionBase
+            case 'challenge': self.model = ChallengeSubmission
+            case _: raise ImproperlyConfigured('bad scope')
+
+        return super().get_form_class(**kwargs)
+
     def form_valid(self, form):
         form.instance.uploaded_by = self.request.user
         form.instance.team = self.request.user.membership.team
+        match self.scope:
+            case 'challenge':
+                challenge = get_object_or_404(Challenge.objects.filter(grid__available=True), code=self.kwargs['code'])
+                form.instance.set_team_challenge(form.instance.team, challenge)
+            case 'general':
+                pass
+        
         return super().form_valid(form)
 
     def get_success_url(self):
-        return reverse_lazy('submissions:all')
-
-class UploadChallengeSubmissionView(UploadViewBase):
-    model = ChallengeSubmission
-
-    def form_valid(self, form):
-        challenge = get_object_or_404(Challenge.objects.filter(grid__available=True), code=self.kwargs['code'])
-        form.instance.team = self.request.user.membership.team
-        form.instance.set_team_challenge(form.instance.team, challenge)
-        return super().form_valid(form)
-
-    def get_success_url(self):
-        return reverse_lazy('submissions:challenge_submissions', kwargs={'code': self.kwargs['code']})
+        return self.request.path.removesuffix('upload/')

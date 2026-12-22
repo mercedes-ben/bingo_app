@@ -13,8 +13,10 @@ grids/                                  list of grids. excludes unavailable grid
 grids/<code>/                           grid view, lists challenges. i.e. grid/LEG-1/
 challenges/<code>/                      challenge view. currently just embeds the relevant page of the pdf i.e. challenge/ANY-A1/
 challenges/<code>/submissions/          lists all uploaded evidence for a challenge. shows only your team's evidence
-challenges/<code>/submissions/upload    lists all uploaded evidence for a challenge. shows only your team's evidence
+challenges/<code>/submissions/upload/   lists all uploaded evidence for a challenge. shows only your team's evidence
 submissions/                            list of all uploaded submissions. meant to be used for generic submissions, i.e. b-roll
+submissions/upload/                     upload a generic submission
+profiles/me/submissions/upload/         redirects to above
 ```
 
 
@@ -22,8 +24,6 @@ submissions/                            list of all uploaded submissions. meant 
 ```
 teams/                              list of teams
 profiles/me/submissions/            list of all the logged in user's submissions. should link to upload
-submissions/upload/                 upload a generic submission
-profiles/me/submissions/upload/     redirects to above?             
 judging/<code>/                     judge a challenge, where code is challenge code, i.e. judging/ANY-A1/
 stats/                              some kinda stats. talk to cavan to design
 ```
@@ -52,8 +52,6 @@ figure out streaming (bunny stream?)
 figure out where to serve images from. if using ionos then in the ionos server
 
 how to encode the description into files for when they're downloaded? do i just save the files as the name?
-
-generalise upload for both types of submissions
 
 update admin so that it works with general submissions
 
