@@ -1,17 +1,17 @@
-{% extends 'base.html' %}
-{% block title %}{{ challenge }}{% endblock %}
+{%extends 'base.html'%}
+{%block title%}{{challenge}}{%endblock%}
 
-{% load static %}
+{%load static%}
 
-{% block bootstrap5_content %}
-    {% if challenge.grid.booklet_static_path %}
-        {% static challenge.grid.booklet_static_path as booklet_url %}
+{%block bootstrap5_content%}
+    {%if challenge.grid.booklet_static_path%}
+        {%static challenge.grid.booklet_static_path as booklet_url%}
 
         <iframe
-            src="{{ booklet_url}}#page={{ challenge.booklet_page }}"
-            title="{{ challenge.code }}"
+            src="{{booklet_url}}#page={{challenge.booklet_page}}"
+            title="{{challenge.code}}"
             width="100%"
             height="1080">
         </iframe>
-    {% endif %}
-{% endblock %}
+    {%endif%}
+{%endblock%}

@@ -1,28 +1,30 @@
-{% extends 'base.html' %}
-{% block title %}{{ team }}{% endblock %}
+{%extends 'base.html'%}
+{%block title%}{{team}}{%endblock%}
 
-{% block bootstrap5_content %}
-    <h1>{{ team }}</h1>
+{%load static%}
+
+{%block bootstrap5_content%}
+    <h1>{{team}}</h1>
 
     <table>
         <tbody>
-            {% for membership in team.membership.all %}
+            {%for membership in team.membership.all%}
             <tr>
                 <td>
-                    <a href="{% url 'accounts:profile' membership.account.pk %}">
-                        {% if membership.account.profile_picture %}
-                            <img src="{{ membership.account.profile_picture.url }}" alt="" width="50" height="50">
-                        {% else %}
-                            <img src="{% static 'default_pfp.jpg' %}" alt="" width="50" height="50">
-                        {% endif %}
+                    <a href="{%url 'accounts:profile' membership.account.pk%}">
+                        {%if membership.account.profile_picture%}
+                            <img src="{{membership.account.profile_picture.url}}" alt="" width="50" height="50">
+                        {%else%}
+                            <img src="{%static 'default_pfp.jpg'%}" alt="" width="50" height="50">
+                        {%endif%}
                     </a>
                 </td>
 
                 <td>
-                    <a href="{% url 'accounts:profile' membership.account.pk %}">{{ membership.account.name }}</a>
+                    <a href="{%url 'accounts:profile' membership.account.pk%}">{{membership.account.name}}</a>
                 </td>
             </tr>
-            {% endfor %}
+            {%endfor%}
         </tbody>
     </table>
-{% endblock %}
+{%endblock%}

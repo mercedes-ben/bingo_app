@@ -1,36 +1,36 @@
-{% extends 'base.html' %}
-{% block title %}{{ account }}{% endblock %}
+{%extends 'base.html'%}
+{%block title%}{{account}}{%endblock%}
 
-{% load static %}
+{%load static%}
 
-{% block bootstrap5_content %}
-    {% if account.profile_picture %}
-        <img src="{{ account.profile_picture.url}}" alt="">
-    {% else %}
-        <img src="{% static 'default_pfp.jpg' %}" alt="">
-    {% endif %}
+{%block bootstrap5_content%}
+    {%if account.profile_picture%}
+        <img src="{{account.profile_picture.url}}" alt="">
+    {%else%}
+        <img src="{%static 'default_pfp.jpg'%}" alt="">
+    {%endif%}
 
-    <h1>{{ account }}</h1>
+    <h1>{{account}}</h1>
 
     <p>Team: 
-        {% if account.membership %}
-            <a href="{% url 'accounts:team' account.membership.team.pk %}">{{ account.membership.team.team_name }}</a>
-        {% endif %}
+        {%if account.membership%}
+            <a href="{%url 'accounts:team' account.membership.team.pk%}">{{account.membership.team.team_name}}</a>
+        {%endif%}
     </p>
 
     <p>
         Phone number: 
-        {% if account.phone_number %}
-            {{ account.phone_number}}
-        {% endif %}
+        {%if account.phone_number%}
+            {{account.phone_number}}
+        {%endif%}
     </p>
 
-    {% if can_edit %}
+    {%if can_edit%}
         <form method="post" enctype="multipart/form-data">
-            {% csrf_token %}
-            {{ form.profile_picture }}
-            {{ form.profile_picture.errors}}
+            {%csrf_token%}
+            {{form.profile_picture}}
+            {{form.profile_picture.errors}}
             <button type="submit">Submit</button>
         </form>
-    {% endif %}
-{% endblock %}
+    {%endif%}
+{%endblock%}

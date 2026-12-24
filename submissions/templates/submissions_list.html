@@ -1,30 +1,30 @@
-{% extends 'base.html' %}
-{% block title %}Submissions{% endblock %}
+{%extends 'base.html'%}
+{%block title%}Submissions{%endblock%}
 
-{% block bootstrap5_content %}
+{%block bootstrap5_content%}
     <table>
-        {% for submission in submissions_list %}
+        {%for submission in submissions_list%}
         <tr>
             <td>
-                <a href="{{ submission.file.url }}">{{ submission.name }}</a>
+                <a href="{{submission.file.url}}">{{submission.name}}</a>
             </td>
             <td>
-                <a href="{% url 'accounts:profile' submission.uploaded_by.pk %}">{{ submission.uploaded_by }}</a>
+                <a href="{%url 'accounts:profile' submission.uploaded_by.pk%}">{{submission.uploaded_by}}</a>
             </td>
-            {% if scope == 'all' %}
+            {%if scope == 'all'%}
                 <td>
-                    <a href="{% url 'accounts:team' submission.team.pk %}">{{ submission.team }}</a>
+                    <a href="{%url 'accounts:team' submission.team.pk%}">{{submission.team}}</a>
                 </td>
-            {% endif %}
-            {% if scope != 'challenge' and submission.challengesubmission %}
+            {%endif%}
+            {%if scope != 'challenge' and submission.challengesubmission%}
                 <td>
-                    <a href="{% url 'challenges:challenge' submission.challengesubmission.team_challenge.challenge.code %}">{{ submission.challengesubmission.team_challenge.challenge.code }}</a>
+                    <a href="{%url 'challenges:challenge' submission.challengesubmission.team_challenge.challenge.code%}">{{submission.challengesubmission.team_challenge.challenge.code}}</a>
                 </td>
-            {% endif %}
+            {%endif%}
             <td>
-                {{ submission.uploaded_at }}
+                {{submission.uploaded_at}}
             </td>
         </tr>
-        {% endfor %}
+        {%endfor%}
     </table>
-{% endblock %}
+{%endblock%}

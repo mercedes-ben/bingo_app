@@ -1,15 +1,15 @@
-{% extends 'base.html' %}
-{% block title %}Grids List{% endblock %}
+{%extends 'base.html'%}
+{%block title%}Grids List{%endblock%}
 
-{% block bootstrap5_content %}
+{%block bootstrap5_content%}
     <table>
-        {% for grid in grids_list %}
+        {%for grid in grids_list%}
         {# seems to run correctly, but should be changed when proper css is implemented #}
-        <tr style="background-color: {{ grid.colour }};">
+        <tr style="background-color: {{grid.colour}};">
             <td>
-                <a href="{% url 'challenges:grid' grid.code %}">{{ grid }}</a>
+                <a href="{%url 'challenges:grid' grid.code%}">{{grid}}</a>
             </td>
         </tr>
-        {% endfor %}
+        {%endfor%}
     </table>
-{% endblock %}
+{%endblock%}

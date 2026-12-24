@@ -1,34 +1,34 @@
-{% extends 'base.html' %}
-{% block title %}Profiles List{% endblock %}
+{%extends 'base.html'%}
+{%block title%}Profiles List{%endblock%}
 
-{% load static %}
+{%load static%}
 
-{% block bootstrap5_content %}
+{%block bootstrap5_content%}
     <table>
         <tbody>
-            {% for account in accounts_list %}
+            {%for account in accounts_list%}
                 <tr>
                     <td>
-                        <a href="{% url 'accounts:profile' account.pk %}">
-                            {% if account.profile_picture %}
-                                <img src="{{ account.profile_picture.url}}" alt="" width="50" height="50">
-                            {% else %}
-                                <img src="{% static 'default_pfp.jpg' %}" alt="" width="50" height="50">
-                            {% endif %}
+                        <a href="{%url 'accounts:profile' account.pk%}">
+                            {%if account.profile_picture%}
+                                <img src="{{account.profile_picture.url}}" alt="" width="50" height="50">
+                            {%else%}
+                                <img src="{%static 'default_pfp.jpg'%}" alt="" width="50" height="50">
+                            {%endif%}
                         </a>
                     </td>  
 
                     <td>
-                        <a href="{% url 'accounts:profile' account.pk %}">{{ account.name }}</a>
+                        <a href="{%url 'accounts:profile' account.pk%}">{{account.name}}</a>
                     </td>
 
                     <td>
-                        {% if account.membership %}
-                            <a href="{% url 'accounts:team' account.membership.team.pk %}">{{ account.membership.team.team_name }}</a>
-                        {% endif %}
+                        {%if account.membership%}
+                            <a href="{%url 'accounts:team' account.membership.team.pk%}">{{account.membership.team.team_name}}</a>
+                        {%endif%}
                     </td>
                 </tr>
-            {% endfor %}
+            {%endfor%}
         </tbody>
     </table>
-{% endblock %}
+{%endblock%}

@@ -1,27 +1,27 @@
-{% extends 'base.html' %}
-{% block title %}{{ grid }}{% endblock %}
+{%extends 'base.html'%}
+{%block title%}{{grid}}{%endblock%}
 
-{% block bootstrap5_content %}
-    <h1>{{ grid.code }} - {{ grid }}</h1>
+{%block bootstrap5_content%}
+    <h1>{{grid.code}} - {{grid}}</h1>
     {# see comment in grids_list.html #}
-    <table style="background-color: {{ grid.colour }};">
+    <table style="background-color: {{grid.colour}};">
         <tbody>
-            {% for row in challenge_matrix %}
+            {%for row in challenge_matrix%}
                 <tr>
-                    {% for challenge in row %}
+                    {%for challenge in row%}
                         <td>
-                            {% if challenge %}
-                                <a href="{% url 'challenges:challenge' challenge.code %}">
-                                    {{ challenge.code }}<br>
-                                    {{ challenge.name }}
+                            {%if challenge%}
+                                <a href="{%url 'challenges:challenge' challenge.code%}">
+                                    {{challenge.code}}<br>
+                                    {{challenge.name}}
                                 </a>
-                            {% else %}
+                            {%else%}
                                 -
-                            {% endif %}
+                            {%endif%}
                         </td>
-                    {% endfor %}
+                    {%endfor%}
                 </tr>
-            {% endfor %}
+            {%endfor%}
         </tbody>
     </table>
-{% endblock %}
+{%endblock%}
