@@ -1,17 +1,10 @@
-<!doctype html>
+{% extends 'base.html' %}
+{% block title %}Login{% endblock %}
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <title>Login</title>
-  </head>
-
-  <body>
-    <h1>Login</h1>
+{% block bootstrap5_content %}
     <form method="post">
-      {% csrf_token %}
-      {{ form.as_p }}
-      <button type="submit">Submit</button>
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Submit</button>
     </form>
-  </body>
-</html>
+{% endblock %}

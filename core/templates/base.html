@@ -1,0 +1,11 @@
+{% extends 'django_bootstrap5/bootstrap5.html' %}
+{% block bootstrap5_title %}{% block title %}{% endblock %}{% endblock %}
+
+{% load django_bootstrap5 %}
+{% bootstrap_messages %}
+
+{% block bootstrap5_before_content %}
+    {% include 'navbar.html' %}
+{% endblock %}
+
+{% block bootstrap5_content %}{% endblock %}

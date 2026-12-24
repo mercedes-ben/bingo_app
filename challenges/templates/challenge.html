@@ -1,21 +1,17 @@
-<!doctype html>
+{% extends 'base.html' %}
+{% block title %}{{ challenge }}{% endblock %}
+
 {% load static %}
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <title>{{ challenge }}</title>
-  </head>
 
-  <body>
+{% block bootstrap5_content %}
     {% if challenge.grid.booklet_static_path %}
-      {% static challenge.grid.booklet_static_path as booklet_url %}
+        {% static challenge.grid.booklet_static_path as booklet_url %}
 
-      <iframe
-        src="{{ booklet_url}}#page={{ challenge.booklet_page }}"
-        title="{{ challenge.code }}"
-        width="100%"
-        height="1080">
-      </iframe>
+        <iframe
+            src="{{ booklet_url}}#page={{ challenge.booklet_page }}"
+            title="{{ challenge.code }}"
+            width="100%"
+            height="1080">
+        </iframe>
     {% endif %}
-  </body>
-</html>
+{% endblock %}

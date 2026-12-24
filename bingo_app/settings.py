@@ -39,6 +39,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'phonenumber_field',
     'colorfield',
+    'django_bootstrap5',
+    'core',
     'accounts',
     'challenges',
     'submissions'

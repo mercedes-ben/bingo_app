@@ -1,36 +1,30 @@
-<!DOCTYPE html>
+{% extends 'base.html' %}
+{% block title %}Submissions{% endblock %}
 
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Submissions</title>
-    </head>
-
-    <body>
-        <table>
-            {% for submission in submissions_list %}
-            <tr>
+{% block bootstrap5_content %}
+    <table>
+        {% for submission in submissions_list %}
+        <tr>
+            <td>
+                <a href="{{ submission.file.url }}">{{ submission.name }}</a>
+            </td>
+            <td>
+                <a href="{% url 'accounts:profile' submission.uploaded_by.pk %}">{{ submission.uploaded_by }}</a>
+            </td>
+            {% if scope == 'all' %}
                 <td>
-                    <a href="{{ submission.file.url }}">{{ submission.name }}</a>
+                    <a href="{% url 'accounts:team' submission.team.pk %}">{{ submission.team }}</a>
                 </td>
+            {% endif %}
+            {% if scope != 'challenge' and submission.challengesubmission %}
                 <td>
-                    <a href="{% url 'accounts:profile' submission.uploaded_by.pk %}">{{ submission.uploaded_by }}</a>
+                    <a href="{% url 'challenges:challenge' submission.challengesubmission.team_challenge.challenge.code %}">{{ submission.challengesubmission.team_challenge.challenge.code }}</a>
                 </td>
-                {% if scope == 'all' %}
-                    <td>
-                        <a href="{% url 'accounts:team' submission.team.pk %}">{{ submission.team }}</a>
-                    </td>
-                {% endif %}
-                {% if scope != 'challenge' and submission.challengesubmission %}
-                    <td>
-                        <a href="{% url 'challenges:challenge' submission.challengesubmission.team_challenge.challenge.code %}">{{ submission.challengesubmission.team_challenge.challenge.code }}</a>
-                    </td>
-                {% endif %}
-                <td>
-                    {{ submission.uploaded_at }}
-                </td>
-            </tr>
-            {% endfor %}
-        </table>
-    </body>
-</html>
+            {% endif %}
+            <td>
+                {{ submission.uploaded_at }}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+{% endblock %}
