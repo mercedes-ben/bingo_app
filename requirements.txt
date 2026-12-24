@@ -1,3 +1,4 @@
 Django==6.1.4
 django-colorfield==0.14.0
 django-phonenumber-field==9.1.0
+django-bootstrap5==26.4
